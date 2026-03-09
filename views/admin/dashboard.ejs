@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - 知识分享平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50">
+    <!-- 管理员导航 -->
+    <header class="bg-white border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/admin" class="text-xl font-semibold text-text-primary">
+                        管理员后台
+                    </a>
+                </div>
+
+                <!-- 导航链接 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/admin" class="nav-link font-medium text-text-primary">仪表板</a>
+                    <a href="/admin/articles" class="nav-link">文章管理</a>
+                    <a href="/admin/categories" class="nav-link">分类管理</a>
+                    <a href="/" class="nav-link">查看网站</a>
+                </div>
+
+                <!-- 退出登录 -->
+                <div class="flex items-center space-x-4">
+                    <a href="/admin/logout" class="text-sm text-red-600 hover:text-red-700 transition-colors">
+                        退出登录
+                    </a>
+                    
+                    <!-- 移动端菜单按钮 -->
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 移动端菜单 -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="/admin" class="nav-link block px-3 py-2 font-medium text-text-primary">仪表板</a>
+                    <a href="/admin/articles" class="nav-link block px-3 py-2">文章管理</a>
+                    <a href="/admin/categories" class="nav-link block px-3 py-2">分类管理</a>
+                    <a href="/" class="nav-link block px-3 py-2">查看网站</a>
+                    <a href="/admin/logout" class="nav-link block px-3 py-2 text-red-600">退出登录</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- 页面标题 -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-text-primary">仪表板</h1>
+                <p class="text-text-secondary">欢迎回来！这里是您的管理后台</p>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm border border-border p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-blue rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-text-light">总文章数</p>
+                            <p class="text-2xl font-bold text-text-primary"><%= stats.totalArticles %></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-border p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-green rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-text-light">已发布文章</p>
+                            <p class="text-2xl font-bold text-text-primary"><%= stats.publishedArticles %></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-border p-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-text-light">分类数量</p>
+                            <p class="text-2xl font-bold text-text-primary"><%= stats.totalCategories %></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速操作 -->
+            <div class="bg-white rounded-lg shadow-sm border border-border p-6 mb-8">
+                <h2 class="text-xl font-semibold text-text-primary mb-4">快速操作</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="/admin/articles?action=new" class="btn-primary text-center block">
+                        发布新文章
+                    </a>
+                    <a href="/admin/categories?action=new" class="btn-secondary text-center block">
+                        添加分类
+                    </a>
+                    <a href="/admin/articles" class="bg-gray-100 hover:bg-gray-200 text-text-primary px-6 py-2 rounded-lg transition-colors duration-200 text-center block">
+                        管理文章
+                    </a>
+                    <a href="/admin/categories" class="bg-gray-100 hover:bg-gray-200 text-text-primary px-6 py-2 rounded-lg transition-colors duration-200 text-center block">
+                        管理分类
+                    </a>
+                </div>
+            </div>
+
+            <!-- 系统信息 -->
+            <div class="bg-white rounded-lg shadow-sm border border-border p-6">
+                <h2 class="text-xl font-semibold text-text-primary mb-4">系统信息</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-sm font-medium text-text-primary mb-2">平台状态</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">服务器状态</span>
+                                <span class="text-green-600 font-medium">正常运行</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">数据库连接</span>
+                                <span class="text-green-600 font-medium">正常</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">最后更新</span>
+                                <span class="text-text-secondary"><%= new Date().toLocaleDateString('zh-CN') %></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-medium text-text-primary mb-2">内容统计</h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">行业报告</span>
+                                <span class="text-text-secondary font-medium">待统计</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">学科知识</span>
+                                <span class="text-text-secondary font-medium">待统计</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">草稿文章</span>
+                                <span class="text-text-secondary font-medium"><%= stats.totalArticles - stats.publishedArticles %></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错误 - 知识分享平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-primary-green to-primary-blue">
+    <!-- 导航栏 -->
+    <header class="bg-white border-b border-border sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="text-xl font-semibold text-text-primary">
+                        知识分享平台
+                    </a>
+                </div>
+
+                <!-- 导航链接 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="nav-link">首页</a>
+                    <a href="/industry" class="nav-link">行业报告</a>
+                    <a href="/academic" class="nav-link">学科知识</a>
+                    <a href="/about" class="nav-link">关于</a>
+                </div>
+
+                <!-- 管理员入口 -->
+                <div class="flex items-center space-x-4">
+                    <a href="/admin/login" class="text-sm text-text-light hover:text-text-primary transition-colors">
+                        管理员
+                    </a>
+                    
+                    <!-- 移动端菜单按钮 -->
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 移动端菜单 -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="/" class="nav-link block px-3 py-2">首页</a>
+                    <a href="/industry" class="nav-link block px-3 py-2">行业报告</a>
+                    <a href="/academic" class="nav-link block px-3 py-2">学科知识</a>
+                    <a href="/about" class="nav-link block px-3 py-2">关于</a>
+                    <a href="/admin/login" class="nav-link block px-3 py-2">管理员</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow flex items-center justify-center px-4">
+        <div class="text-center max-w-md">
+            <!-- 错误图标 -->
+            <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+
+            <!-- 错误信息 -->
+            <h1 class="text-3xl font-bold text-white mb-4">出现错误</h1>
+            <p class="text-lg text-white text-opacity-90 mb-8">
+                <%= message || '抱歉，页面出现了错误' %>
+            </p>
+
+            <!-- 操作按钮 -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/" class="btn-primary">
+                    返回首页
+                </a>
+                <button onclick="history.back()" class="btn-secondary">
+                    返回上一页
+                </button>
+            </div>
+
+            <!-- 帮助信息 -->
+            <div class="mt-12 text-white text-opacity-80">
+                <p class="text-sm mb-2">如果问题持续存在，请联系管理员</p>
+                <a href="/admin/login" class="text-sm underline hover:text-white transition-colors">
+                    管理员入口
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

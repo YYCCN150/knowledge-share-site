@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - 知识分享平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="bg-white border-b border-border sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="text-xl font-semibold text-text-primary">
+                        知识分享平台
+                    </a>
+                </div>
+
+                <!-- 导航链接 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="nav-link">首页</a>
+                    <a href="/industry" class="nav-link">行业报告</a>
+                    <a href="/academic" class="nav-link font-medium text-text-primary">学科知识</a>
+                    <a href="/about" class="nav-link">关于</a>
+                </div>
+
+                <!-- 管理员入口 -->
+                <div class="flex items-center space-x-4">
+                    <a href="/admin/login" class="text-sm text-text-light hover:text-text-primary transition-colors">
+                        管理员
+                    </a>
+                    
+                    <!-- 移动端菜单按钮 -->
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 移动端菜单 -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="/" class="nav-link block px-3 py-2">首页</a>
+                    <a href="/industry" class="nav-link block px-3 py-2">行业报告</a>
+                    <a href="/academic" class="nav-link block px-3 py-2 font-medium text-text-primary">学科知识</a>
+                    <a href="/about" class="nav-link block px-3 py-2">关于</a>
+                    <a href="/admin/login" class="nav-link block px-3 py-2">管理员</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow">
+        <!-- 页面标题 -->
+        <section class="bg-primary-green py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">学科知识</h1>
+                <p class="text-lg text-text-secondary max-w-2xl mx-auto">
+                    精选人文社科核心知识点，系统梳理重要理论和关键脉络
+                </p>
+            </div>
+        </section>
+
+        <!-- 分类筛选 -->
+        <section class="py-8 bg-white border-b border-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCategory('all')" class="category-btn px-4 py-2 rounded-full text-sm font-medium bg-primary-green text-text-primary transition-colors">
+                        全部
+                    </button>
+                    <% categories.forEach(category => { %>
+                        <button onclick="filterCategory('<%= category.slug %>')" class="category-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-text-secondary hover:bg-gray-200 transition-colors">
+                            <%= category.name %> (<%= category.articles.length %>)
+                        </button>
+                    <% }) %>
+                </div>
+            </div>
+        </section>
+
+        <!-- 知识列表 -->
+        <section class="py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <% categories.forEach(category => { %>
+                        <% category.articles.forEach(article => { %>
+                            <div class="article-card card p-6 hover:shadow-lg transition-all duration-300" data-category="<%= category.slug %>">
+                                <div class="flex items-center mb-3">
+                                    <span class="category-badge text-xs"><%= category.name %></span>
+                                    <span class="text-sm text-text-light ml-2">
+                                        <%= new Date(article.createdAt).toLocaleDateString('zh-CN') %>
+                                    </span>
+                                </div>
+                                <h3 class="text-xl font-semibold text-text-primary mb-3">
+                                    <a href="/article/<%= article.slug %>" class="hover:text-primary-green transition-colors">
+                                        <%= article.title %>
+                                    </a>
+                                </h3>
+                                <p class="text-text-secondary mb-4 line-clamp-3">
+                                    <%= article.summary || '暂无摘要' %>
+                                </p>
+                                <div class="flex items-center justify-between">
+                                    <a href="/article/<%= article.slug %>" class="text-primary-green hover:text-green-600 font-medium transition-colors">
+                                        阅读全文 →
+                                    </a>
+                                    <span class="text-sm text-text-light">
+                                        <%= Math.ceil(article.content.length / 1000) %> 分钟阅读
+                                    </span>
+                                </div>
+                            </div>
+                        <% }) %>
+                    <% }) %>
+                </div>
+
+                <!-- 空状态 -->
+                <% if (categories.every(cat => cat.articles.length === 0)) { %>
+                    <div class="text-center py-16">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-medium text-text-primary mb-2">暂无学科知识</h3>
+                        <p class="text-text-secondary">管理员还未发布任何学科知识</p>
+                    </div>
+                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-border mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-sm text-text-light">
+                <p>&copy; 2024 知识分享平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function filterCategory(categorySlug) {
+            const buttons = document.querySelectorAll('.category-btn');
+            const cards = document.querySelectorAll('.article-card');
+            
+            // 更新按钮状态
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-primary-green', 'text-text-primary');
+                btn.classList.add('bg-gray-100', 'text-text-secondary');
+            });
+            
+            event.target.classList.remove('bg-gray-100', 'text-text-secondary');
+            event.target.classList.add('bg-primary-green', 'text-text-primary');
+            
+            // 显示/隐藏文章卡片
+            if (categorySlug === 'all') {
+                cards.forEach(card => card.style.display = 'block');
+            } else {
+                cards.forEach(card => {
+                    if (card.dataset.category === categorySlug) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

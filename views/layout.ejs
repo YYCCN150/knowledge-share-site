@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - 知识分享平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="bg-white border-b border-border sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="text-xl font-semibold text-text-primary">
+                        知识分享平台
+                    </a>
+                </div>
+
+                <!-- 导航链接 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="nav-link">首页</a>
+                    <a href="/industry" class="nav-link">行业报告</a>
+                    <a href="/academic" class="nav-link">学科知识</a>
+                    <a href="/about" class="nav-link">关于</a>
+                </div>
+
+                <!-- 管理员入口 -->
+                <div class="flex items-center space-x-4">
+                    <a href="/admin/login" class="text-sm text-text-light hover:text-text-primary transition-colors">
+                        管理员
+                    </a>
+                    
+                    <!-- 移动端菜单按钮 -->
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 移动端菜单 -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="/" class="nav-link block px-3 py-2">首页</a>
+                    <a href="/industry" class="nav-link block px-3 py-2">行业报告</a>
+                    <a href="/academic" class="nav-link block px-3 py-2">学科知识</a>
+                    <a href="/about" class="nav-link block px-3 py-2">关于</a>
+                    <a href="/admin/login" class="nav-link block px-3 py-2">管理员</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow">
+        <%- body %>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-border mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-sm text-text-light">
+                <p>&copy; 2024 知识分享平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

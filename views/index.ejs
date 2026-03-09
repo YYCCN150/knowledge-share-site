@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - 知识分享平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="bg-white border-b border-border sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="text-xl font-semibold text-text-primary">
+                        知识分享平台
+                    </a>
+                </div>
+
+                <!-- 导航链接 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="nav-link font-medium text-text-primary">首页</a>
+                    <a href="/industry" class="nav-link">行业报告</a>
+                    <a href="/academic" class="nav-link">学科知识</a>
+                    <a href="/about" class="nav-link">关于</a>
+                </div>
+
+                <!-- 管理员入口 -->
+                <div class="flex items-center space-x-4">
+                    <a href="/admin/login" class="text-sm text-text-light hover:text-text-primary transition-colors">
+                        管理员
+                    </a>
+                    
+                    <!-- 移动端菜单按钮 -->
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 移动端菜单 -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="/" class="nav-link block px-3 py-2 font-medium text-text-primary">首页</a>
+                    <a href="/industry" class="nav-link block px-3 py-2">行业报告</a>
+                    <a href="/academic" class="nav-link block px-3 py-2">学科知识</a>
+                    <a href="/about" class="nav-link block px-3 py-2">关于</a>
+                    <a href="/admin/login" class="nav-link block px-3 py-2">管理员</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow">
+        <!-- Hero 区域 -->
+        <section class="bg-gradient-to-br from-primary-green to-primary-blue py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-6 animate-fade-in">
+                    知识分享平台
+                </h1>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto mb-8 animate-slide-up">
+                    汇聚行业深度报告与学科精华知识，为您提供高质量的专业内容
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up">
+                    <a href="/industry" class="btn-primary shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                        探索行业报告
+                    </a>
+                    <a href="/academic" class="btn-secondary shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                        学习学科知识
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 内容入口卡片 -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- 行业报告卡片 -->
+                    <div class="card p-8 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-primary-blue rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-2xl font-semibold text-text-primary">行业报告</h2>
+                        </div>
+                        <p class="text-text-secondary mb-6">
+                            深度分析各行业发展趋势、商业模式和市场机遇，助您把握商业脉搏
+                        </p>
+                        
+                        <!-- 行业分类 -->
+                        <div class="space-y-3">
+                            <% industryCategories.forEach(category => { %>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <div>
+                                        <h3 class="font-medium text-text-primary"><%= category.name %></h3>
+                                        <p class="text-sm text-text-light"><%= category.articles.length %> 篇报告</p>
+                                    </div>
+                                    <a href="/category/<%= category.slug %>" class="text-primary-blue hover:text-blue-600 transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            <% }) %>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <a href="/industry" class="btn-primary w-full text-center">查看全部行业报告</a>
+                        </div>
+                    </div>
+
+                    <!-- 学科知识卡片 -->
+                    <div class="card p-8 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-primary-green rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-2xl font-semibold text-text-primary">学科知识</h2>
+                        </div>
+                        <p class="text-text-secondary mb-6">
+                            精选人文社科核心知识点，系统梳理重要理论和关键脉络
+                        </p>
+                        
+                        <!-- 学科分类 -->
+                        <div class="space-y-3">
+                            <% academicCategories.forEach(category => { %>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                    <div>
+                                        <h3 class="font-medium text-text-primary"><%= category.name %></h3>
+                                        <p class="text-sm text-text-light"><%= category.articles.length %> 篇知识</p>
+                                    </div>
+                                    <a href="/category/<%= category.slug %>" class="text-primary-green hover:text-green-600 transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            <% }) %>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <a href="/academic" class="btn-secondary w-full text-center">查看全部学科知识</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最新内容预览 -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-text-primary text-center mb-12">最新内容</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 最新行业报告 -->
+                    <% industryCategories.slice(0, 3).forEach(category => { %>
+                        <% category.articles.slice(0, 1).forEach(article => { %>
+                            <div class="card p-6 hover:shadow-lg transition-all duration-300">
+                                <div class="flex items-center mb-3">
+                                    <span class="category-badge text-xs">行业报告</span>
+                                    <span class="text-sm text-text-light ml-2"><%= category.name %></span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-text-primary mb-2">
+                                    <a href="/article/<%= article.slug %>" class="hover:text-primary-blue transition-colors">
+                                        <%= article.title %>
+                                    </a>
+                                </h3>
+                                <p class="text-text-secondary text-sm mb-4 line-clamp-2">
+                                    <%= article.summary || '暂无摘要' %>
+                                </p>
+                                <a href="/article/<%= article.slug %>" class="text-primary-blue hover:text-blue-600 text-sm font-medium transition-colors">
+                                    阅读更多 →
+                                </a>
+                            </div>
+                        <% }) %>
+                    <% }) %>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-border mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-sm text-text-light">
+                <p>&copy; 2024 知识分享平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

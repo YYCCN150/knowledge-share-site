@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - 知识分享平台</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50">
+    <!-- 管理员导航 -->
+    <header class="bg-white border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/admin" class="text-xl font-semibold text-text-primary">
+                        管理员后台
+                    </a>
+                </div>
+
+                <!-- 导航链接 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/admin" class="nav-link">仪表板</a>
+                    <a href="/admin/articles" class="nav-link font-medium text-text-primary">文章管理</a>
+                    <a href="/admin/categories" class="nav-link">分类管理</a>
+                    <a href="/" class="nav-link">查看网站</a>
+                </div>
+
+                <!-- 退出登录 -->
+                <div class="flex items-center space-x-4">
+                    <a href="/admin/logout" class="text-sm text-red-600 hover:text-red-700 transition-colors">
+                        退出登录
+                    </a>
+                    
+                    <!-- 移动端菜单按钮 -->
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 移动端菜单 -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="/admin" class="nav-link block px-3 py-2">仪表板</a>
+                    <a href="/admin/articles" class="nav-link block px-3 py-2 font-medium text-text-primary">文章管理</a>
+                    <a href="/admin/categories" class="nav-link block px-3 py-2">分类管理</a>
+                    <a href="/" class="nav-link block px-3 py-2">查看网站</a>
+                    <a href="/admin/logout" class="nav-link block px-3 py-2 text-red-600">退出登录</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- 页面标题 -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-text-primary">文章管理</h1>
+                    <p class="text-text-secondary">管理所有文章内容</p>
+                </div>
+                <a href="/admin/articles?action=new" class="btn-primary">
+                    发布新文章
+                </a>
+            </div>
+
+            <!-- 文章列表 -->
+            <div class="bg-white rounded-lg shadow-sm border border-border overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b border-border">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-primary uppercase tracking-wider">标题</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-primary uppercase tracking-wider">分类</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-primary uppercase tracking-wider">类型</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-primary uppercase tracking-wider">状态</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-primary uppercase tracking-wider">创建时间</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-text-primary uppercase tracking-wider">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+                            <% articles.forEach(article => { %>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div>
+                                            <div class="text-sm font-medium text-text-primary">
+                                                <%= article.title %>
+                                            </div>
+                                            <div class="text-sm text-text-light">
+                                                /article/<%= article.slug %>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="category-badge text-xs">
+                                            <%= article.category.name %>
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-sm text-text-secondary">
+                                            <%= article.type === 'INDUSTRY_REPORT' ? '行业报告' : '学科知识' %>
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <% if (article.isPublished) { %>
+                                            <span class="inline-flex px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+                                                已发布
+                                            </span>
+                                        <% } else { %>
+                                            <span class="inline-flex px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">
+                                                草稿
+                                            </span>
+                                        <% } %>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-text-secondary">
+                                        <%= new Date(article.createdAt).toLocaleDateString('zh-CN') %>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">
+                                        <div class="flex space-x-2">
+                                            <a href="/article/<%= article.slug %>" target="_blank" class="text-primary-blue hover:text-blue-600 transition-colors">
+                                                查看
+                                            </a>
+                                            <button onclick="editArticle(<%= article.id %>)" class="text-text-secondary hover:text-text-primary transition-colors">
+                                                编辑
+                                            </button>
+                                            <button onclick="deleteArticle(<%= article.id %>)" class="text-red-600 hover:text-red-700 transition-colors">
+                                                删除
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 空状态 -->
+                <% if (articles.length === 0) { %>
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-medium text-text-primary mb-2">暂无文章</h3>
+                        <p class="text-text-secondary mb-6">开始发布您的第一篇文章吧</p>
+                        <a href="/admin/articles?action=new" class="btn-primary">
+                            发布新文章
+                        </a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <!-- 编辑文章模态框 -->
+    <div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-text-primary">编辑文章</h2>
+                    <button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <form id="editForm">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-text-primary mb-2">标题</label>
+                        <input type="text" id="editTitle" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-transparent outline-none">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-text-primary mb-2">摘要</label>
+                        <textarea id="editSummary" rows="3" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-transparent outline-none"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-text-primary mb-2">内容</label>
+                        <textarea id="editContent" rows="10" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-transparent outline-none"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-text-primary mb-2">分类</label>
+                        <select id="editCategory" class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-transparent outline-none">
+                            <!-- 分类选项将通过 JavaScript 动态加载 -->
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="editPublished" class="mr-2">
+                            <span class="text-sm text-text-primary">发布文章</span>
+                        </label>
+                    </div>
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" onclick="closeEditModal()" class="px-4 py-2 text-text-secondary hover:text-text-primary transition-colors">
+                            取消
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            保存
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentEditId = null;
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function editArticle(id) {
+            currentEditId = id;
+            // 这里应该加载文章数据到表单
+            // 为了演示，我们显示模态框
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.add('hidden');
+            currentEditId = null;
+        }
+
+        function deleteArticle(id) {
+            if (confirm('确定要删除这篇文章吗？此操作不可恢复。')) {
+                // 这里应该发送删除请求
+                alert('删除功能需要后端 API 支持');
+            }
+        }
+
+        // 处理编辑表单提交
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // 这里应该发送更新请求
+            alert('编辑功能需要后端 API 支持');
+            closeEditModal();
+        });
+    </script>
+</body>
+</html>
